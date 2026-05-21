@@ -1,0 +1,34 @@
+{
+  "name": "freelance-web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "clean:next": "node ./scripts/clean-next.cjs",
+    "dev": "npm run clean:next && node ./scripts/run-next.cjs dev",
+    "build": "npm run clean:next && node ./scripts/run-next.cjs build",
+    "start": "node ./scripts/run-next.cjs start",
+    "lint": "eslint",
+    "admin:create": "node ./scripts/create-admin.cjs",
+    "data:cleanup-dummy": "node ./scripts/cleanup-dummy-data.cjs",
+    "test:smoke": "node ./scripts/smoke-test.cjs",
+    "test:smoke:prod": "node ./scripts/smoke-test.cjs start"
+  },
+  "dependencies": {
+    "firebase": "^12.13.0",
+    "firebase-admin": "^13.10.0",
+    "lucide-react": "^1.16.0",
+    "next": "^14.2.35",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^18.3.29",
+    "@types/react-dom": "^18.3.7",
+    "eslint": "^8.57.1",
+    "eslint-config-next": "^14.2.35",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}

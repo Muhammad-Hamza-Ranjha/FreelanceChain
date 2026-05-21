@@ -1,0 +1,821 @@
+Build a complete full-stack Next.js 14 web application for a 
+Decentralized AI Freelancing Marketplace called "FreelanceChain".
+
+==================================================
+TECH STACK
+==================================================
+- Framework: Next.js 14 (App Router)
+- Styling: Tailwind CSS + shadcn/ui
+- Auth: JWT (jsonwebtoken + bcrypt) stored in HttpOnly cookies
+- Database: PostgreSQL via Prisma ORM
+- Cache: Redis (ioredis)
+- Real-time: Socket.IO
+- Blockchain: Ethers.js v6 + MetaMask
+- AI Services: Axios calls to external Python Flask microservices
+- Push Notifications: Firebase FCM
+- Email: Nodemailer
+- Forms: React Hook Form + Zod validation
+- State: Zustand
+- HTTP Client: Axios
+- Icons: Lucide React
+- Charts: Recharts
+
+==================================================
+COLOR SCHEME & DESIGN
+==================================================
+Dark theme only.
+- Background: #0B1120 (darkest), #111827 (cards), #1C2940 (elevated)
+- Primary: #3B82F6 (blue), #1D4ED8 (dark blue), #60A5FA (light blue)
+- Success: #22C55E, Warning: #FCD34D, Danger: #F87171
+- Text: #F1F5F9 (primary), #94A3B8 (secondary), #64748B (muted)
+- Borders: rgba(255,255,255,0.08)
+Font: Next/font with Syne (headings) + DM Sans (body)
+All cards: rounded-xl, subtle border, dark background
+Buttons: rounded-lg, smooth hover transitions
+Sidebar: fixed left, 240px wide, dark navy
+
+==================================================
+FOLDER STRUCTURE
+==================================================
+src/
+├── app/
+│   ├── (auth)/
+│   │   ├── login/page.tsx
+│   │   └── register/page.tsx
+│   ├── (freelancer)/
+│   │   ├── layout.tsx
+│   │   ├── dashboard/page.tsx
+│   │   ├── gigs/page.tsx
+│   │   ├── gigs/create/page.tsx
+│   │   ├── gigs/[id]/edit/page.tsx
+│   │   ├── orders/page.tsx
+│   │   ├── orders/[id]/page.tsx
+│   │   ├── earnings/page.tsx
+│   │   └── proposals/page.tsx
+│   ├── (client)/
+│   │   ├── layout.tsx
+│   │   ├── dashboard/page.tsx
+│   │   ├── marketplace/page.tsx
+│   │   ├── marketplace/[gigId]/page.tsx
+│   │   ├── contracts/page.tsx
+│   │   ├── contracts/create/page.tsx
+│   │   ├── contracts/[id]/page.tsx
+│   │   └── reviews/page.tsx
+│   ├── (admin)/
+│   │   ├── layout.tsx
+│   │   ├── dashboard/page.tsx
+│   │   ├── kyc/page.tsx
+│   │   ├── fraud/page.tsx
+│   │   ├── users/page.tsx
+│   │   ├── disputes/page.tsx
+│   │   └── reports/page.tsx
+│   ├── (shared)/
+│   │   ├── messages/page.tsx
+│   │   ├── messages/[contractId]/page.tsx
+│   │   ├── profile/page.tsx
+│   │   └── notifications/page.tsx
+│   ├── api/
+│   │   ├── auth/
+│   │   │   ├── register/route.ts
+│   │   │   ├── login/route.ts
+│   │   │   ├── logout/route.ts
+│   │   │   └── refresh/route.ts
+│   │   ├── users/
+│   │   │   └── [id]/route.ts
+│   │   ├── gigs/
+│   │   │   ├── route.ts
+│   │   │   └── [id]/route.ts
+│   │   ├── contracts/
+│   │   │   ├── route.ts
+│   │   │   └── [id]/route.ts
+│   │   ├── milestones/
+│   │   │   └── [id]/route.ts
+│   │   ├── escrow/
+│   │   │   └── route.ts
+│   │   ├── proposals/
+│   │   │   └── route.ts
+│   │   ├── messages/
+│   │   │   └── [contractId]/route.ts
+│   │   ├── reviews/
+│   │   │   └── route.ts
+│   │   ├── recommendations/
+│   │   │   └── route.ts
+│   │   ├── admin/
+│   │   │   ├── fraud-alerts/route.ts
+│   │   │   ├── kyc/route.ts
+│   │   │   └── users/route.ts
+│   │   └── notifications/
+│   │       └── route.ts
+│   ├── layout.tsx
+│   └── page.tsx (landing page)
+├── components/
+│   ├── ui/ (shadcn components)
+│   ├── layout/
+│   │   ├── Navbar.tsx
+│   │   ├── FreelancerSidebar.tsx
+│   │   ├── ClientSidebar.tsx
+│   │   └── AdminSidebar.tsx
+│   ├── dashboard/
+│   │   ├── StatCard.tsx
+│   │   ├── ActivityFeed.tsx
+│   │   └── EarningsChart.tsx
+│   ├── gigs/
+│   │   ├── GigCard.tsx
+│   │   ├── GigGrid.tsx
+│   │   └── GigForm.tsx
+│   ├── contracts/
+│   │   ├── ContractCard.tsx
+│   │   ├── MilestoneItem.tsx
+│   │   └── ContractWizard.tsx
+│   ├── marketplace/
+│   │   ├── SearchBar.tsx
+│   │   ├── FilterSidebar.tsx
+│   │   └── CategoryChips.tsx
+│   ├── blockchain/
+│   │   └── WalletConnect.tsx
+│   ├── admin/
+│   │   ├── RiskScoreBar.tsx
+│   │   ├── FraudAlertCard.tsx
+│   │   └── KycReviewRow.tsx
+│   ├── messages/
+│   │   ├── ConversationList.tsx
+│   │   └── ChatWindow.tsx
+│   └── shared/
+│       ├── StatusBadge.tsx
+│       ├── UserAvatar.tsx
+│       └── PageHeader.tsx
+├── lib/
+│   ├── auth.ts
+│   ├── db.ts (Prisma client)
+│   ├── redis.ts
+│   ├── ethers.ts
+│   └── api.ts (Axios instance)
+├── hooks/
+│   ├── useAuth.ts
+│   ├── useWallet.ts
+│   └── useSocket.ts
+├── store/
+│   └── authStore.ts (Zustand)
+├── types/
+│   └── index.ts
+└── middleware.ts (route protection)
+
+==================================================
+DATABASE SCHEMA (Prisma)
+==================================================
+Create prisma/schema.prisma with these models:
+
+model User {
+  id            String   @id @default(uuid())
+  name          String
+  email         String   @unique
+  passwordHash  String
+  role          Role     @default(FREELANCER)
+  walletAddress String?
+  kycStatus     KycStatus @default(PENDING)
+  fraudScore    Float    @default(0)
+  bio           String?
+  skills        String[]
+  avatar        String?
+  createdAt     DateTime @default(now())
+  gigsCreated   Gig[]    @relation("FreelancerGigs")
+  contractsAsClient     Contract[] @relation("ClientContracts")
+  contractsAsFreelancer Contract[] @relation("FreelancerContracts")
+  reviewsGiven  Review[] @relation("ReviewsGiven")
+  reviewsReceived Review[] @relation("ReviewsReceived")
+  messages      Message[]
+  fraudAlerts   FraudAlert[]
+}
+
+model Gig {
+  id           String   @id @default(uuid())
+  freelancerId String
+  freelancer   User     @relation("FreelancerGigs", fields: [freelancerId], references: [id])
+  title        String
+  category     String
+  description  String
+  skills       String[]
+  pricingTiers Json
+  deliveryDays Int
+  status       GigStatus @default(DRAFT)
+  thumbnail    String?
+  reviews      Review[]
+  createdAt    DateTime @default(now())
+}
+
+model Contract {
+  id               String         @id @default(uuid())
+  clientId         String
+  client           User           @relation("ClientContracts", fields: [clientId], references: [id])
+  freelancerId     String
+  freelancer       User           @relation("FreelancerContracts", fields: [freelancerId], references: [id])
+  title            String
+  totalAmount      Float
+  status           ContractStatus @default(DRAFT)
+  blockchainTxHash String?
+  milestones       Milestone[]
+  messages         Message[]
+  transactions     Transaction[]
+  createdAt        DateTime       @default(now())
+}
+
+model Milestone {
+  id          String          @id @default(uuid())
+  contractId  String
+  contract    Contract        @relation(fields: [contractId], references: [id])
+  description String
+  amount      Float
+  deadline    DateTime
+  status      MilestoneStatus @default(PENDING)
+  deliveryNote String?
+}
+
+model Transaction {
+  id              String   @id @default(uuid())
+  contractId      String
+  contract        Contract @relation(fields: [contractId], references: [id])
+  amount          Float
+  type            String
+  blockchainHash  String
+  createdAt       DateTime @default(now())
+}
+
+model Message {
+  id         String   @id @default(uuid())
+  contractId String
+  contract   Contract @relation(fields: [contractId], references: [id])
+  senderId   String
+  sender     User     @relation(fields: [senderId], references: [id])
+  content    String
+  read       Boolean  @default(false)
+  createdAt  DateTime @default(now())
+}
+
+model Review {
+  id          String   @id @default(uuid())
+  reviewerId  String
+  reviewer    User     @relation("ReviewsGiven", fields: [reviewerId], references: [id])
+  revieweeId  String
+  reviewee    User     @relation("ReviewsReceived", fields: [revieweeId], references: [id])
+  gigId       String
+  gig         Gig      @relation(fields: [gigId], references: [id])
+  rating      Int
+  comment     String
+  createdAt   DateTime @default(now())
+}
+
+model FraudAlert {
+  id              String   @id @default(uuid())
+  userId          String
+  user            User     @relation(fields: [userId], references: [id])
+  riskScore       Float
+  detectedPattern String
+  status          AlertStatus @default(PENDING)
+  createdAt       DateTime @default(now())
+}
+
+enum Role { FREELANCER CLIENT ADMIN }
+enum KycStatus { PENDING VERIFIED REJECTED }
+enum GigStatus { DRAFT ACTIVE PAUSED }
+enum ContractStatus { DRAFT ACTIVE DELIVERED DISPUTED COMPLETED CANCELLED }
+enum MilestoneStatus { PENDING DELIVERED APPROVED DISPUTED }
+enum AlertStatus { PENDING RESOLVED }
+
+==================================================
+MIDDLEWARE (src/middleware.ts)
+==================================================
+Protect routes by role:
+- /freelancer/* → requires role: FREELANCER
+- /client/* → requires role: CLIENT  
+- /admin/* → requires role: ADMIN
+- /messages/*, /profile/*, /notifications/* → any authenticated user
+- Redirect unauthenticated users to /login
+- Read JWT from HttpOnly cookie named "token"
+- On invalid/expired token redirect to /login
+
+==================================================
+PAGE 1: LANDING PAGE (app/page.tsx)
+==================================================
+Full-page dark landing with these sections:
+
+NAVBAR (sticky):
+- Left: FreelanceChain logo (hex icon + brand name)
+- Center: Browse | How it Works | Pricing
+- Right: Log in (ghost btn) + Get Started (blue btn)
+
+HERO SECTION:
+- Large headline: "Hire Talent. Pay Securely. No Middlemen."
+- Subheadline: "Blockchain-secured escrow + AI-powered matching"
+- Two CTAs: "Find Freelancers" (blue) | "Start Selling" (outlined)
+- Trust stats row: "1,200+ Freelancers" | "850+ Projects" | "4.9★ Rating"
+- Animated gradient blob background (CSS only)
+
+FEATURES SECTION (3 cards):
+1. Blockchain Escrow — chain icon, "Smart contracts hold funds safely"
+2. AI Recommendations — brain icon, "Matched to your exact needs"  
+3. Fraud Protection — shield icon, "Real-time behavioral detection"
+
+HOW IT WORKS (4 steps numbered):
+1. Post a job or browse gigs
+2. AI matches you with the best talent
+3. Fund escrow via your wallet
+4. Approve work, funds auto-release
+
+POPULAR CATEGORIES (horizontal chips):
+Blockchain, Frontend, Mobile Dev, AI/ML, Design, Backend, Smart Contracts
+
+FOOTER:
+- Logo + tagline
+- Links: About, Careers, Blog, Support, Privacy, Terms
+
+==================================================
+PAGE 2: REGISTER (app/(auth)/register/page.tsx)
+==================================================
+Centered card layout, dark background:
+- FreelanceChain logo at top
+- Title: "Create your account"
+- Full name input
+- Email input
+- Password input (show/hide toggle)
+- Confirm password input
+- Role selector: 3 clickable cards side by side
+  Each card has icon + title + description:
+  - Freelancer: briefcase icon, "Offer services & get paid"
+  - Client: search icon, "Hire talent for your projects"
+  - Admin: shield icon (hidden — only show if invite code provided)
+- Selected card gets blue border glow
+- "Create Account" blue button full width
+- Divider "or"
+- "Connect with MetaMask" button (fox icon)
+- "Already have an account? Log in" link
+- Zod validation: all fields required, email format, 
+  password min 8 chars, passwords must match
+
+==================================================
+PAGE 3: LOGIN (app/(auth)/login/page.tsx)
+==================================================
+Centered card, dark:
+- Logo
+- Title: "Welcome back"
+- Email + password inputs
+- "Forgot password?" link right-aligned
+- Login button full width
+- Divider "or"
+- "Sign in with MetaMask" button
+- Rate limit: show lockout message after 5 failed attempts
+- JWT stored in HttpOnly cookie on success
+- Redirect to role-based dashboard on success
+
+==================================================
+PAGE 4: CLIENT DASHBOARD (app/(client)/dashboard/page.tsx)
+==================================================
+Layout: ClientSidebar (left) + main content
+
+STATS ROW (4 cards):
+- Active Contracts (file icon, blue)
+- Pending Approvals (clock icon, amber) — red dot if > 0
+- Total Spent in ETH (ethereum icon, green)
+- Saved Freelancers (heart icon, purple)
+
+ACTIVE CONTRACTS TABLE:
+Columns: Freelancer | Project | Milestone Progress | Amount | Status | Action
+- Progress shown as bar + "x of y done" text
+- Status badges: Active (blue), Pending Review (amber), Completed (green)
+- Action buttons: View, Approve (green), Dispute (red)
+- Clicking row navigates to /client/contracts/[id]
+
+SPENDING CHART:
+- Bar chart (Recharts) showing last 6 months ETH spend
+- Current month bar highlighted in blue
+
+RECENT ACTIVITY FEED:
+- Colored dots + text + time ago
+- Events: payment released, milestone delivered, contract created, escrow funded
+
+QUICK ACTIONS row:
+- Post a Job | Browse Marketplace | View Contracts
+
+==================================================
+PAGE 5: MARKETPLACE (app/(client)/marketplace/page.tsx)
+==================================================
+SEARCH BAR: full width, placeholder "Search skills, services..."
+FILTER ROW: horizontal chips for categories
+LEFT FILTER PANEL (collapsible on mobile):
+- Category checkboxes
+- Budget range slider (0 - 5 ETH)
+- Min rating selector (stars)
+- Delivery time dropdown
+- KYC Verified toggle
+
+RESULTS HEADER:
+- "Showing X results" + sort dropdown (Relevance | Price | Rating | Newest)
+- "Top 3 AI-recommended" label in blue
+
+GIG CARDS GRID (3 col desktop, 2 tablet, 1 mobile):
+Each card:
+- Thumbnail area (emoji/gradient placeholder) 
+- "⚡ AI Pick" badge if AI recommended
+- Freelancer avatar + name
+- Gig title
+- Star rating + review count
+- Skills tags (max 3)
+- "From X ETH" price
+- Hover: slight lift + border glow
+- Click → /client/marketplace/[gigId]
+
+==================================================
+PAGE 6: GIG DETAIL (app/(client)/marketplace/[gigId]/page.tsx)
+==================================================
+LEFT COLUMN (2/3 width):
+- Large thumbnail/gallery
+- Title + category breadcrumb
+- Skills tags
+- Full description
+- Reviews section: star summary + individual review cards
+
+RIGHT COLUMN (1/3 width, sticky):
+- Freelancer card: avatar, name, rating, stats, Message btn
+- Pricing tabs: Basic | Standard | Premium
+  Each tab: price, delivery days, description, "Hire Now" btn
+- Trust badges: KYC Verified, Smart Contract Secured
+
+HIRE NOW → opens modal to confirm and go to /client/contracts/create
+
+==================================================
+PAGE 7: CONTRACT CREATION (app/(client)/contracts/create/page.tsx)
+==================================================
+3-step wizard with progress stepper at top:
+
+STEP 1 — Contract Details:
+- Contract title input
+- Freelancer field (pre-filled from gig, read-only)
+- Description textarea
+- "Next" button
+
+STEP 2 — Define Milestones:
+- Dynamic milestone builder
+- Each row: description | ETH amount | deadline date | delete icon
+- "+ Add Milestone" button
+- Total amount auto-calculated at bottom
+- Validation: min 1 milestone required
+
+STEP 3 — Fund Escrow:
+- Summary card: contract title, freelancer, milestones count, total ETH
+- Wallet section:
+  - If not connected: "Connect MetaMask" button
+  - If connected: wallet address (truncated), ETH balance
+- "Deploy & Fund Escrow" button
+- Transaction status indicator: Pending → Confirming → Confirmed
+- On success: show tx hash + "View Contract" button
+
+==================================================
+PAGE 8: ACTIVE CONTRACT (app/(client)/contracts/[id]/page.tsx)
+==================================================
+CONTRACT HEADER CARD:
+- Title, parties (client ↔ freelancer), 
+  status badge, total amount, blockchain tx hash (clickable → Etherscan)
+- Escrow status: Funded / Locked / Released
+
+MILESTONES LIST:
+Each milestone card:
+- Description + deadline
+- Amount in ETH
+- Status badge
+- If status = DELIVERED → "Approve" (green) + "Dispute" (red) buttons
+- If status = APPROVED → green checkmark
+- If status = DISPUTED → "Locked — Admin Review" warning
+
+MESSAGES PANEL (right side, 1/3 width):
+- Last 5 messages preview
+- "Open Full Chat" link
+- Quick reply input
+
+==================================================
+PAGE 9: FREELANCER DASHBOARD (app/(freelancer)/dashboard/page.tsx)
+==================================================
+STATS ROW (4 cards):
+- Active Gigs (blue)
+- Active Orders (amber)
+- Total Earned in ETH (green)
+- Avg Rating (purple)
+
+RECENT ORDERS TABLE:
+Columns: Client | Gig | Amount | Deadline | Status | Action
+- "Deliver" button on in-progress orders
+- Progress bar per order
+
+EARNINGS CHART: Recharts area chart, last 6 months
+
+QUICK ACTIONS: Create Gig | View Orders | Withdraw Earnings
+
+==================================================
+PAGE 10: MY GIGS (app/(freelancer)/gigs/page.tsx)
+==================================================
+- "+ Create Gig" button top right (→ /freelancer/gigs/create)
+- Filter chips: All | Active | Draft | Paused
+- Gig cards grid (same GigCard component)
+- Each card has: Edit icon | Delete icon | Status toggle
+- Empty state: illustration + "Create your first gig" CTA
+
+==================================================
+PAGE 11: CREATE GIG (app/(freelancer)/gigs/create/page.tsx)
+==================================================
+Form sections:
+1. BASIC INFO:
+   - Title input (max 80 chars, live counter)
+   - Category dropdown (Blockchain, Frontend, Mobile, AI/ML, Design, Backend)
+   - Description textarea (min 100 chars)
+
+2. SKILLS:
+   - Tag input — type skill + press Enter to add
+   - Max 10 skills, removable chips
+
+3. PRICING TIERS (3 accordion cards: Basic | Standard | Premium):
+   Each card:
+   - Price in ETH input
+   - Delivery days input
+   - What's included textarea
+
+4. PORTFOLIO:
+   - Upload images area (drag & drop)
+   - Max 5 images
+
+5. PREVIEW + PUBLISH:
+   - Live preview card on right side updates as user types
+   - "Save as Draft" + "Publish" buttons
+
+==================================================
+PAGE 12: ORDERS (app/(freelancer)/orders/page.tsx)
+==================================================
+Filter chips: All | Active | Delivered | Completed | Disputed
+
+TABLE:
+Columns: Order ID | Client | Gig | Amount | Deadline | Progress | Status | Action
+- "Mark as Delivered" button with upload evidence modal
+- Evidence modal: text note + file upload + submit
+
+==================================================
+PAGE 13: ADMIN DASHBOARD (app/(admin)/dashboard/page.tsx)
+==================================================
+STATS ROW (4 cards):
+- Pending KYC (amber, pulsing dot)
+- Fraud Alerts (red, count)
+- Open Disputes (blue)
+- Total Users (green)
+
+TWO COLUMN LAYOUT:
+LEFT — Recent Fraud Alerts table:
+- User | Risk Score (colored progress bar) | Pattern | Action
+- Colors: 0-40 green, 41-70 amber, 71-100 red
+
+RIGHT — KYC Queue table:
+- User | Doc Type | Submitted | Approve / Reject buttons
+
+PLATFORM STATS section:
+- Total contracts, total ETH transacted, avg order value
+- Simple bar chart
+
+==================================================
+PAGE 14: KYC QUEUE (app/(admin)/kyc/page.tsx)
+==================================================
+PENDING COUNT badge in header
+
+TABLE:
+Columns: User | Email | Role | Doc Type | Submitted | Actions
+- Approve (green) | Reject (red with reason modal) buttons
+- Approve updates kycStatus to VERIFIED in DB
+- Reject opens modal asking for rejection reason, sends email notification
+
+==================================================
+PAGE 15: FRAUD ALERTS (app/(admin)/fraud/page.tsx)
+==================================================
+Filter chips: All | High Risk (>70) | Medium | Low | Resolved
+
+TABLE:
+Columns: User | Risk Score Bar | Detected Pattern | Date | Status | Actions
+- "Restrict Account" button for high risk
+- "Clear" button to mark resolved
+- Clicking user row opens user detail modal
+- Risk score bar: animated fill, color coded
+
+==================================================
+PAGE 16: MESSAGES (app/(shared)/messages/page.tsx)
+==================================================
+SPLIT LAYOUT:
+Left panel (240px): conversation list
+- Each item: avatar + name + last message preview + time + unread badge
+- Active conversation highlighted
+
+Right panel: chat window
+- Contract info banner at top (contract title + status)
+- Message bubbles: sent (right, blue), received (left, dark)
+- File attachment support (show link)
+- Text input + send button
+- Socket.IO for real-time delivery
+- Read receipts
+
+==================================================
+PAGE 17: PROFILE (app/(shared)/profile/page.tsx)
+==================================================
+LEFT: Avatar (large, editable) + name + role badge + KYC status
+RIGHT: Edit form
+- Personal info: name, bio, email (read-only)
+- Skills section (tag input)
+- Wallet address (connected via MetaMask)
+- Password change section
+- Notification preferences toggles
+- "Delete Account" danger zone
+
+==================================================
+PAGE 18: NOTIFICATIONS (app/(shared)/notifications/page.tsx)
+==================================================
+Grouped by today / this week / earlier:
+Each notification:
+- Icon (color coded by type: green=payment, blue=milestone, red=alert)
+- Title + message + time ago
+- Unread notifications have subtle blue left border
+- "Mark all read" button
+- Infinite scroll
+
+==================================================
+API ROUTES
+==================================================
+Build all API routes with these standards:
+- All routes validate JWT from HttpOnly cookie
+- Role-based middleware: checkRole('CLIENT'), checkRole('ADMIN') etc
+- Return { success: boolean, data: any, message: string }
+- Errors return { success: false, error: string } with correct HTTP status
+
+POST /api/auth/register → hash password, create user, issue JWT
+POST /api/auth/login → verify password, issue JWT in HttpOnly cookie
+POST /api/auth/logout → clear cookie
+POST /api/auth/refresh → rotate JWT
+
+GET /api/gigs → paginated list with search + filter params
+POST /api/gigs → create gig (FREELANCER only)
+GET /api/gigs/[id] → single gig with freelancer info
+PUT /api/gigs/[id] → update (owner only)
+DELETE /api/gigs/[id] → delete (owner only)
+
+GET /api/contracts → user's contracts (filtered by role)
+POST /api/contracts → create contract (CLIENT only)
+GET /api/contracts/[id] → contract detail with milestones
+PUT /api/contracts/[id] → update status
+
+PUT /api/milestones/[id] → update milestone status
+POST /api/milestones/[id]/deliver → freelancer marks delivered
+POST /api/milestones/[id]/approve → client approves → call release payment
+POST /api/milestones/[id]/dispute → lock funds, create dispute
+
+POST /api/escrow/deploy → deploy smart contract, return address + hash
+POST /api/escrow/fund → fund escrow, update contract status to ACTIVE
+POST /api/escrow/release → release milestone payment
+POST /api/escrow/refund → refund to client
+
+GET /api/recommendations → call Flask AI service, return ranked gigs
+GET /api/messages/[contractId] → message history
+POST /api/messages/[contractId] → send message, emit via socket
+
+GET /api/admin/fraud-alerts → all alerts (ADMIN only)
+PUT /api/admin/fraud-alerts/[id]/resolve → resolve alert
+GET /api/admin/kyc → pending KYC queue (ADMIN only)
+PUT /api/admin/kyc/[id]/review → approve or reject
+
+==================================================
+REUSABLE COMPONENTS
+==================================================
+
+StatusBadge({ status }):
+- Map status string to color:
+  Active/Completed/Approved → green
+  Pending/Draft → gray
+  In Progress → blue  
+  Disputed/Rejected → red
+  Delivered/Review → amber
+
+StatCard({ label, value, icon, change, color }):
+- Dark card with icon, large value, small change indicator
+- change prop: "+2 this week" with green/red color
+
+GigCard({ gig, isAIPick }):
+- Thumbnail, AI badge, freelancer info, title, rating, price
+- Hover lift animation
+
+MilestoneItem({ milestone, onApprove, onDispute }):
+- Shows description, amount, deadline, status
+- Conditional action buttons
+
+WalletConnect():
+- "use client" directive
+- Checks window.ethereum
+- Connect button → MetaMask popup
+- Shows truncated address + ETH balance when connected
+- Disconnect option
+
+RiskScoreBar({ score }):
+- Animated horizontal bar
+- 0-40: green fill, 41-70: amber, 71-100: red
+- Score number shown right-aligned
+
+PageHeader({ title, subtitle, action? }):
+- Title h1, subtitle p, optional action button slot
+
+ContractWizard():
+- 3-step wizard with progress indicator
+- Step 1: details form, Step 2: milestones, Step 3: escrow
+- Back/Next navigation with validation
+
+==================================================
+SMART CONTRACT INTEGRATION (lib/ethers.ts)
+==================================================
+"use client"
+Export these functions:
+- connectWallet(): returns { address, balance, provider, signer }
+- deployEscrow(amount): deploys escrow contract, returns { address, txHash }
+- fundEscrow(contractAddress, amount): sends ETH to escrow
+- releaseMilestonePayment(contractAddress, milestoneId, freelancerAddress)
+- lockFunds(contractAddress): for disputes
+- refundEscrow(contractAddress, clientAddress)
+Use Ethers.js v6 syntax throughout.
+Handle errors: no MetaMask, wrong network, insufficient funds.
+
+==================================================
+ENVIRONMENT VARIABLES (.env.local)
+==================================================
+DATABASE_URL=postgresql://...
+REDIS_URL=redis://localhost:6379
+JWT_SECRET=your_jwt_secret_here
+JWT_REFRESH_SECRET=your_refresh_secret_here
+NEXT_PUBLIC_AI_SERVICE_URL=http://localhost:5000
+NEXT_PUBLIC_SEPOLIA_RPC=https://sepolia.infura.io/v3/YOUR_KEY
+FIREBASE_SERVER_KEY=your_firebase_key
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_USER=your_email
+SMTP_PASS=your_password
+NEXTAUTH_URL=http://localhost:3000
+
+==================================================
+PACKAGE.JSON DEPENDENCIES
+==================================================
+{
+  "dependencies": {
+    "next": "14.2.0",
+    "react": "18.3.0",
+    "react-dom": "18.3.0",
+    "typescript": "5.x",
+    "@prisma/client": "5.x",
+    "prisma": "5.x",
+    "bcrypt": "^5.1.1",
+    "jsonwebtoken": "^9.0.2",
+    "ioredis": "^5.3.2",
+    "ethers": "^6.11.1",
+    "socket.io": "^4.7.4",
+    "socket.io-client": "^4.7.4",
+    "axios": "^1.6.8",
+    "zustand": "^4.5.2",
+    "react-hook-form": "^7.51.3",
+    "zod": "^3.23.5",
+    "@hookform/resolvers": "^3.3.4",
+    "recharts": "^2.12.4",
+    "nodemailer": "^6.9.13",
+    "lucide-react": "^0.376.0",
+    "tailwindcss": "^3.4.3",
+    "class-variance-authority": "^0.7.0",
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^2.3.0"
+  }
+}
+
+==================================================
+IMPORTANT INSTRUCTIONS
+==================================================
+1. Every dashboard page must have its role-specific sidebar 
+   (FreelancerSidebar, ClientSidebar, AdminSidebar) defined in the 
+   layout.tsx for that role group.
+
+2. Sidebar items must highlight the active route using 
+   usePathname() from next/navigation.
+
+3. All forms must use React Hook Form + Zod validation.
+   Show inline error messages below each field.
+
+4. All tables must handle empty states gracefully with 
+   an illustration and call-to-action.
+
+5. All API routes must use Next.js route handlers (not pages/api).
+
+6. Implement loading skeletons for all data-fetching pages 
+   using Suspense boundaries.
+
+7. Mobile responsive: sidebar collapses to hamburger on mobile,
+   marketplace grid becomes single column.
+
+8. All blockchain interactions must be wrapped in try/catch
+   with user-friendly error toasts (use shadcn/ui toast).
+
+9. Use server components where possible, client components 
+   ("use client") only where interactivity is needed
+   (forms, wallet, socket, charts).
+
+10. Add a global error boundary and 404 page.

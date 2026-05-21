@@ -1,0 +1,214 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0f172a;
+  --foreground: #ffffff;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  letter-spacing: 0;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  outline-color: #3b82f6;
+}
+
+::selection {
+  background: rgba(59, 130, 246, 0.45);
+}
+
+input[type="range"] {
+  accent-color: #3b82f6;
+}
+
+@keyframes fade-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-slide-right {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes bar-grow {
+  from {
+    transform: scaleY(0.08);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes soft-pulse {
+  0%,
+  100% {
+    opacity: 0.62;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes shimmer {
+  from {
+    transform: translateX(-130%);
+  }
+  to {
+    transform: translateX(130%);
+  }
+}
+
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.motion-page {
+  animation: fade-slide-up 520ms ease both;
+}
+
+.motion-card {
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  animation: fade-slide-up 520ms ease both;
+  transition:
+    border-color 220ms ease,
+    background-color 220ms ease,
+    box-shadow 220ms ease,
+    transform 260ms ease;
+}
+
+.motion-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.08) 42%,
+    transparent 62%
+  );
+  opacity: 0;
+  transform: translateX(-130%);
+}
+
+.motion-card:hover {
+  border-color: rgba(59, 130, 246, 0.42);
+  background-color: rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 28px 90px rgba(2, 6, 23, 0.38),
+    0 0 0 1px rgba(59, 130, 246, 0.08);
+  transform: perspective(900px) rotateX(1.8deg) rotateY(-2.4deg)
+    translateY(-6px);
+}
+
+
+.motion-card:hover::before {
+  opacity: 1;
+  animation: shimmer 900ms ease;
+}
+
+.motion-nav-item {
+  animation: fade-slide-right 420ms ease both;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    transform 180ms ease;
+}
+
+.motion-nav-item:hover {
+  transform: translateX(4px);
+}
+
+.motion-row {
+  transition:
+    background-color 180ms ease,
+    transform 180ms ease;
+}
+
+.motion-row:hover {
+  background-color: rgba(255, 255, 255, 0.045);
+  transform: translateX(3px);
+}
+
+.motion-button {
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 160ms ease;
+}
+
+.motion-button:hover {
+  transform: translateY(-1px);
+}
+
+.motion-button:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.motion-float {
+  animation: float-soft 3.6s ease-in-out infinite;
+}
+
+.motion-pulse {
+  animation: soft-pulse 1.8s ease-in-out infinite;
+}
+
+.motion-bar {
+  transform-origin: bottom;
+  animation: bar-grow 720ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 1ms !important;
+  }
+}
